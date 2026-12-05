@@ -1,7 +1,6 @@
 <div align="center">
   <h1>ManifoldFlow: Spectrum-Learnable Stiefel Optimization via SPD Relaxation</h1>
   <p>
-    <a href="https://arxiv.org/abs/2607.04535"><img alt="arXiv paper" src="https://img.shields.io/badge/arXiv-2607.04535-b31b1b.svg"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
     <a href="pyproject.toml"><img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg"></a>
   </p>
@@ -63,10 +62,9 @@ files are intentionally not bundled.
 
 ## Installation
 
-```bash
-git clone https://github.com/Hik289/manifold_flow.git
-cd manifold_flow
+Run these commands from the root of the extracted source archive.
 
+```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -204,20 +202,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, intermediate outputs, and API keys are not tracked. Selected final experiment records are retained in `experiments/results/`. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
-
-## Citation
-
-```bibtex
-@misc{yi2026manifoldflowspdrelaxedstiefellayers,
-  title         = {ManifoldFlow: SPD-Relaxed Stiefel Layers with Learnable Singular Spectrum},
-  author        = {Haiwen Yi and Xinyuan Song},
-  year          = {2026},
-  eprint        = {2607.04535},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2607.04535}
-}
-```
 
 ## License
 
