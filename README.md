@@ -6,6 +6,13 @@
     <a href="pyproject.toml"><img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg"></a>
   </p>
   <p>Official code for a Stiefel–SPD optimizer that learns a bounded singular spectrum while preserving an orthonormal basis.</p>
+  <p align="center">
+    <a href="#-method"><b>Method</b></a> &nbsp;·&nbsp;
+    <a href="#-installation"><b>Installation</b></a> &nbsp;·&nbsp;
+    <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+    <a href="#-reproducing-experiments"><b>Reproducing Experiments</b></a> &nbsp;·&nbsp;
+    <a href="#-citation"><b>Citation</b></a>
+  </p>
 </div>
 
 > Fixed Stiefel learns an orthonormal basis but fixes every represented
@@ -16,17 +23,17 @@
   <img src="fig_method_update_detailed.png" width="96%" alt="Detailed ManifoldFlow update schematic">
 </p>
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can Stiefel-parameterized layers learn both orthogonal bases and bounded singular spectra? |
-| Core method | ManifoldFlow relaxes fixed Stiefel layers through an SPD factor with learnable singular values. |
-| Included artifacts | Installable package code, synthetic and dataset experiments, tests, scripts, and repository-scope notes. |
-| Fast validation | `python -m pytest tests -q` |
-| Paper-scale reproduction | `bash scripts/reproduce_lstm.sh`, `bash scripts/reproduce_adult_mlp.sh`, and `bash scripts/reproduce_transformer.sh`. |
+| :-- | :-- |
+| **Research question** | Can Stiefel-parameterized layers learn both orthogonal bases and bounded singular spectra? |
+| **Core method** | ManifoldFlow relaxes fixed Stiefel layers through an SPD factor with learnable singular values. |
+| **Included artifacts** | Installable package code, synthetic and dataset experiments, tests, scripts, and repository-scope notes. |
+| **Fast validation** | `python -m pytest tests -q` |
+| **Paper-scale reproduction** | `bash scripts/reproduce_lstm.sh`, `bash scripts/reproduce_adult_mlp.sh`, and `bash scripts/reproduce_transformer.sh`. |
 
-## Method
+## 🧩 Method
 
 A Fixed-Stiefel layer represents a weight by a semi-orthogonal factor
 `Q in St(p, r)`, so `Q.T @ Q = I` and every represented singular value is
@@ -46,7 +53,7 @@ for `Q`, and updates `S` with an affine-invariant SPD retraction. The default
 SPD direction is built from the normal-gradient pressure discarded by the
 Stiefel tangent projection.
 
-## Repository Scope
+## 📦 Repository Scope
 
 - `src/manifoldflow/`: core geometry, Stiefel retractions, SPD operations,
   Fixed-Stiefel optimizer, ManifoldFlow optimizer, and spectral utilities.
@@ -61,7 +68,7 @@ Stiefel tangent projection.
 Raw datasets, model checkpoints, caches, notebooks, and local analysis scratch
 files are intentionally not bundled.
 
-## Installation
+## 💻 Installation
 
 ```bash
 git clone https://github.com/Hik289/manifold_flow.git
@@ -78,7 +85,7 @@ For a lighter install that only uses the core optimizer and tests, `pip install
 -e .` is sufficient. The full `requirements.txt` adds experiment dependencies
 such as `datasets`, `torchvision`, `transformers`, and `scikit-learn`.
 
-## Quick Start
+## 🚀 Quick Start
 
 ```python
 import torch
@@ -127,7 +134,7 @@ For the paired Fixed-Stiefel baseline, either use
 `ManifoldFlowConfig(rho_geo=0.0)`, which recovers the frozen-spectrum update
 path tested in `tests/test_frozen_equivalence.py`.
 
-## Reproducing Experiments
+## 🧪 Reproducing Experiments
 
 All scripts assume they are launched from the repository root. The shell
 wrappers set `PYTHONPATH=src` automatically.
@@ -148,7 +155,7 @@ PYTHON=/path/to/python bash scripts/reproduce_lstm.sh
 
 Dataset download instructions are in [`data/DATA_INSTRUCTIONS.md`](data/DATA_INSTRUCTIONS.md).
 
-## Tests
+## ✅ Tests
 
 ```bash
 python -m pytest tests -q
@@ -163,7 +170,7 @@ The test suite checks:
 - `rho_geo = 0` matches the Fixed-Stiefel trajectory.
 - finite-difference geometry sanity checks.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 .
@@ -194,18 +201,18 @@ The test suite checks:
 └── requirements.txt
 ```
 
-## Artifact Notes
+## 📋 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, intermediate outputs, and API keys are not tracked. Selected final experiment records are retained in `experiments/results/`. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{yi2026manifoldflowspdrelaxedstiefellayers,
@@ -219,6 +226,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 This repository is released under the MIT License. See [`LICENSE`](LICENSE).
